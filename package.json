@@ -2,6 +2,7 @@
   "name": "todo-app",
   "private": true,
   "version": "0.0.0",
+  "description": "A React to-do list app for adding, editing, and deleting tasks.",
   "type": "module",
   "scripts": {
     "dev": "vite",

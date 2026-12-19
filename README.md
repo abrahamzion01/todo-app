@@ -1,16 +1,73 @@
-# React + Vite
+# React Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small, polished to-do list built with **React** (via Vite) that demonstrates the
+core ideas of component-based front-end development: components, props, state,
+hooks, and pure helper modules.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ✅ **Add tasks** with a controlled form (Enter or the **Add task** button)
+- ✏️ **Edit tasks** in place (Enter saves, `Escape` cancels)
+- 🗑️ **Delete tasks** individually or clear all completed at once
+- ✔️ **Toggle completion** with custom-styled checkboxes
+- 🔍 **Filter** between All / Active / Completed
+- 💾 **Persist** your list to `localStorage` across sessions
+- 🎨 Light & dark theme that follows your system preference
+- ♿ Keyboard-friendly with screen-reader live-region announcements
+- 📱 Responsive layout for mobile and desktop
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install     # install dependencies
+npm run dev     # start the dev server (http://localhost:5173)
+npm run build   # production build to dist/
+npm run preview # preview the production build
+npm run lint    # run oxlint
+```
 
-## Expanding the Oxlint configuration
+Requires Node.js 20+.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## How the app is organised
+
+```
+src/
+├── App.jsx                 # top-level composition of the UI
+├── App.css                 # component styles (theme, layout, states)
+├── index.css               # global resets and utilities
+├── components/
+│   ├── EmptyState.jsx      # tailored message when a filter is empty
+│   ├── FilterBar.jsx       # All / Active / Completed tabs
+│   ├── StatusBar.jsx       # items-left count + clear completed
+│   ├── TodoForm.jsx        # controlled input for adding tasks
+│   ├── TodoItem.jsx        # single task: toggle, edit, delete
+│   └── TodoList.jsx        # renders the filtered list of items
+├── hooks/
+│   └── useTodos.js         # centralises task state and mutations
+└── lib/
+    └── todos.js            # pure, testable data helpers + filter config
+```
+
+## React concepts showcased
+
+| Concept | Where |
+| --- | --- |
+| **Function components** | every `.jsx` file exports a component |
+| **Props** | data and callbacks flow down from `App` into presentational components |
+| **`useState`** | local UI state: form drafts, active filter, edit drafts |
+| **Lifting state up** | the task list lives in `useTodos` and is shared by all children |
+| **Custom hooks** | `useTodos` bundles state + effects + actions for reuse |
+| **`useEffect`** | auto-saves the list whenever it changes |
+| **Pure helpers** | `lib/todos.js` keeps mutations free of side effects, so they are trivial to test |
+| **Controlled inputs** | both the add form and the in-place editor are controlled |
+
+## Roadmap / possible next steps
+
+- Add a “mark all complete” toggle and due dates.
+- Drag-and-drop reordering.
+- Undo/redo via a small history stack.
+- Convert to TypeScript and add unit tests for `lib/todos.js`.
+
+## License
+
+MIT
