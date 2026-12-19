@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   addTodoToList,
   clearCompleted,
@@ -6,8 +6,9 @@ import {
   getActiveCount,
   getVisibleTodos,
   hasCompleted,
+  loadTodos,
   removeTodo,
-  SAMPLE_TODOS,
+  saveTodos,
   toggleTodo,
   updateTodoText,
 } from './lib/todos'
@@ -185,9 +186,13 @@ function StatusBar({ remaining, canClear, onClearCompleted }) {
 }
 
 function App() {
-  const [todos, setTodos] = useState(SAMPLE_TODOS)
+  const [todos, setTodos] = useState(loadTodos)
   const [editingId, setEditingId] = useState(null)
   const [filter, setFilter] = useState(FILTERS.ALL)
+
+  useEffect(() => {
+    saveTodos(todos)
+  }, [todos])
 
   function handleAdd(text) {
     const nextTodos = addTodoToList(todos, text)

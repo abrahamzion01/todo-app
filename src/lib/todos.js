@@ -84,6 +84,38 @@ export function hasCompleted(todos) {
   return todos.some((todo) => todo.completed)
 }
 
+/** LocalStorage key under which the task list is persisted. */
+export const STORAGE_KEY = 'react-todo-app:tasks'
+
+/**
+ * Loads a previously saved task list, or the sample list on first run.
+ * Falls back to the sample list if the saved data is missing or malformed.
+ */
+export function loadTodos() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return SAMPLE_TODOS
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return SAMPLE_TODOS
+    return parsed.filter(
+      (todo) =>
+        todo && typeof todo.id === 'string' && typeof todo.text === 'string',
+    )
+  } catch {
+    return SAMPLE_TODOS
+  }
+}
+
+/** Persists the task list to LocalStorage. */
+export function saveTodos(todos) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+  } catch {
+    // Storage may be unavailable (e.g. private mode); the app keeps working
+    // in memory and simply skips persistence for this change.
+  }
+}
+
 /** A small set of tasks so the app never opens on a blank screen. */
 export const SAMPLE_TODOS = [
   'Buy groceries for the week',
