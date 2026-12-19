@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {
   addTodoToList,
   FILTERS,
+  removeTodo,
   SAMPLE_TODOS,
   toggleTodo,
 } from './lib/todos'
@@ -39,7 +40,7 @@ function TodoForm({ onAdd }) {
   )
 }
 
-function TodoItem({ todo, onToggle }) {
+function TodoItem({ todo, onToggle, onDelete }) {
   return (
     <li className="todo-item">
       <label className="todo-item__check">
@@ -52,15 +53,28 @@ function TodoItem({ todo, onToggle }) {
           {todo.text}
         </span>
       </label>
+      <button
+        className="todo-item__delete"
+        type="button"
+        aria-label={`Delete “${todo.text}”`}
+        onClick={() => onDelete(todo.id)}
+      >
+        Delete
+      </button>
     </li>
   )
 }
 
-function TodoList({ todos, onToggle }) {
+function TodoList({ todos, onToggle, onDelete }) {
   return (
     <ul className="todo-list">
       {todos.map((todo) => (
-        <TodoItem key={todo.id} todo={todo} onToggle={onToggle} />
+        <TodoItem
+          key={todo.id}
+          todo={todo}
+          onToggle={onToggle}
+          onDelete={onDelete}
+        />
       ))}
     </ul>
   )
@@ -80,6 +94,10 @@ function App() {
     setTodos((current) => toggleTodo(current, id))
   }
 
+  function handleDelete(id) {
+    setTodos((current) => removeTodo(current, id))
+  }
+
   const remaining = todos.filter((todo) => !todo.completed).length
 
   return (
@@ -97,7 +115,7 @@ function App() {
           <span className="app__count">{remaining} left</span>
         </div>
 
-        <TodoList todos={todos} onToggle={handleToggle} />
+        <TodoList todos={todos} onToggle={handleToggle} onDelete={handleDelete} />
 
         <p className="app__hint">
           Showing {todos.length} task{todos.length === 1 ? '' : 's'} from the
