@@ -6,6 +6,7 @@ import {
   hasCompleted,
 } from './lib/todos'
 import useTodos from './hooks/useTodos'
+import './App.css'
 
 const FILTER_LABELS = [
   { value: FILTERS.ALL, label: 'All' },
@@ -109,7 +110,11 @@ function TodoItem({ todo, isEditing, onToggle, onDelete, onStartEdit, onSaveEdit
   }
 
   return (
-    <li className="todo-item">
+    <li
+      className={
+        todo.completed ? 'todo-item todo-item--completed' : 'todo-item'
+      }
+    >
       <label className="todo-item__check">
         <input
           type="checkbox"
