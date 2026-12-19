@@ -1,5 +1,9 @@
 # React Todo App
 
+[![CI](https://github.com/abrahamzion01/todo-app/actions/workflows/ci.yml/badge.svg)](https://github.com/abrahamzion01/todo-app/actions/workflows/ci.yml)
+[![Deployed on Vercel](https://img.shields.io/badge/vercel-deployed-000?logo=vercel&style=flat-square)](https://todo-app-zion-8e4a.vercel.app)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
+
 A small, polished to-do list built with **React** (via Vite) that demonstrates the
 core ideas of component-based front-end development: components, props, state,
 hooks, and pure helper modules.
