@@ -1,17 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import {
-  addTodoToList,
-  clearCompleted,
   FILTERS,
   getActiveCount,
   getVisibleTodos,
   hasCompleted,
-  loadTodos,
-  removeTodo,
-  saveTodos,
-  toggleTodo,
-  updateTodoText,
 } from './lib/todos'
+import useTodos from './hooks/useTodos'
 
 const FILTER_LABELS = [
   { value: FILTERS.ALL, label: 'All' },
@@ -186,45 +180,18 @@ function StatusBar({ remaining, canClear, onClearCompleted }) {
 }
 
 function App() {
-  const [todos, setTodos] = useState(loadTodos)
-  const [editingId, setEditingId] = useState(null)
   const [filter, setFilter] = useState(FILTERS.ALL)
-
-  useEffect(() => {
-    saveTodos(todos)
-  }, [todos])
-
-  function handleAdd(text) {
-    const nextTodos = addTodoToList(todos, text)
-    const shouldReset = nextTodos.length > todos.length
-    if (shouldReset) setTodos(nextTodos)
-    return shouldReset
-  }
-
-  function handleToggle(id) {
-    setTodos((current) => toggleTodo(current, id))
-  }
-
-  function handleDelete(id) {
-    setTodos((current) => removeTodo(current, id))
-  }
-
-  function handleStartEdit(id) {
-    setEditingId(id)
-  }
-
-  function handleSaveEdit(id, text) {
-    setTodos((current) => updateTodoText(current, id, text))
-    setEditingId(null)
-  }
-
-  function handleCancelEdit() {
-    setEditingId(null)
-  }
-
-  function handleClearCompleted() {
-    setTodos((current) => clearCompleted(current))
-  }
+  const {
+    todos,
+    editingId,
+    addTodo,
+    toggleTodo,
+    deleteTodo,
+    startEdit,
+    saveEdit,
+    cancelEdit,
+    clearCompleted,
+  } = useTodos()
 
   const remaining = getActiveCount(todos)
   const visibleTodos = getVisibleTodos(todos, filter)
@@ -238,7 +205,7 @@ function App() {
       </header>
 
       <section className="app__body">
-        <TodoForm onAdd={handleAdd} />
+        <TodoForm onAdd={addTodo} />
 
         <div className="app__list-heading">
           <h2>Your tasks</h2>
@@ -249,17 +216,17 @@ function App() {
         <TodoList
           todos={visibleTodos}
           editingId={editingId}
-          onToggle={handleToggle}
-          onDelete={handleDelete}
-          onStartEdit={handleStartEdit}
-          onSaveEdit={handleSaveEdit}
-          onCancelEdit={handleCancelEdit}
+          onToggle={toggleTodo}
+          onDelete={deleteTodo}
+          onStartEdit={startEdit}
+          onSaveEdit={saveEdit}
+          onCancelEdit={cancelEdit}
         />
 
         <StatusBar
           remaining={remaining}
           canClear={hasCompleted(todos)}
-          onClearCompleted={handleClearCompleted}
+          onClearCompleted={clearCompleted}
         />
 
         <p className="app__hint">
