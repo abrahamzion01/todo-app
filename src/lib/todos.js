@@ -8,6 +8,13 @@ export const FILTERS = Object.freeze({
   COMPLETED: 'completed',
 })
 
+/** Human-readable labels for each filter, in display order. */
+export const FILTER_LABELS = [
+  { value: FILTERS.ALL, label: 'All' },
+  { value: FILTERS.ACTIVE, label: 'Active' },
+  { value: FILTERS.COMPLETED, label: 'Completed' },
+]
+
 /**
  * Generates a unique identifier for a task.
  * Falls back to a timestamp + random suffix in older environments.
