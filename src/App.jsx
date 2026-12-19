@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { addTodoToList, FILTERS, SAMPLE_TODOS } from './lib/todos'
+import {
+  addTodoToList,
+  FILTERS,
+  SAMPLE_TODOS,
+  toggleTodo,
+} from './lib/todos'
 
 function TodoForm({ onAdd }) {
   const [draft, setDraft] = useState('')
@@ -34,19 +39,28 @@ function TodoForm({ onAdd }) {
   )
 }
 
-function TodoItem({ todo }) {
+function TodoItem({ todo, onToggle }) {
   return (
     <li className="todo-item">
-      <span className="todo-item__text">{todo.text}</span>
+      <label className="todo-item__check">
+        <input
+          type="checkbox"
+          checked={todo.completed}
+          onChange={() => onToggle(todo.id)}
+        />
+        <span className="todo-item__text" aria-label={todo.text}>
+          {todo.text}
+        </span>
+      </label>
     </li>
   )
 }
 
-function TodoList({ todos }) {
+function TodoList({ todos, onToggle }) {
   return (
     <ul className="todo-list">
       {todos.map((todo) => (
-        <TodoItem key={todo.id} todo={todo} />
+        <TodoItem key={todo.id} todo={todo} onToggle={onToggle} />
       ))}
     </ul>
   )
@@ -62,6 +76,12 @@ function App() {
     return shouldReset
   }
 
+  function handleToggle(id) {
+    setTodos((current) => toggleTodo(current, id))
+  }
+
+  const remaining = todos.filter((todo) => !todo.completed).length
+
   return (
     <main className="app">
       <header className="app__header">
@@ -74,10 +94,10 @@ function App() {
 
         <div className="app__list-heading">
           <h2>Your tasks</h2>
-          <span className="app__count">{todos.length}</span>
+          <span className="app__count">{remaining} left</span>
         </div>
 
-        <TodoList todos={todos} />
+        <TodoList todos={todos} onToggle={handleToggle} />
 
         <p className="app__hint">
           Showing {todos.length} task{todos.length === 1 ? '' : 's'} from the
