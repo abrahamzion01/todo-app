@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import {
   addTodoToList,
+  clearCompleted,
   FILTERS,
+  getActiveCount,
   getVisibleTodos,
+  hasCompleted,
   removeTodo,
   SAMPLE_TODOS,
   toggleTodo,
@@ -163,6 +166,24 @@ function TodoList({ todos, editingId, onToggle, onDelete, onStartEdit, onSaveEdi
   )
 }
 
+function StatusBar({ remaining, canClear, onClearCompleted }) {
+  return (
+    <footer className="status-bar">
+      <span className="status-bar__count">
+        {remaining} {remaining === 1 ? 'item' : 'items'} left
+      </span>
+      <button
+        className="status-bar__clear"
+        type="button"
+        disabled={!canClear}
+        onClick={onClearCompleted}
+      >
+        Clear completed
+      </button>
+    </footer>
+  )
+}
+
 function App() {
   const [todos, setTodos] = useState(SAMPLE_TODOS)
   const [editingId, setEditingId] = useState(null)
@@ -196,7 +217,11 @@ function App() {
     setEditingId(null)
   }
 
-  const remaining = todos.filter((todo) => !todo.completed).length
+  function handleClearCompleted() {
+    setTodos((current) => clearCompleted(current))
+  }
+
+  const remaining = getActiveCount(todos)
   const visibleTodos = getVisibleTodos(todos, filter)
   const filterLabel = FILTER_LABELS.find(({ value }) => value === filter).label
 
@@ -212,7 +237,6 @@ function App() {
 
         <div className="app__list-heading">
           <h2>Your tasks</h2>
-          <span className="app__count">{remaining} left</span>
         </div>
 
         <FilterBar active={filter} onChange={setFilter} />
@@ -225,6 +249,12 @@ function App() {
           onStartEdit={handleStartEdit}
           onSaveEdit={handleSaveEdit}
           onCancelEdit={handleCancelEdit}
+        />
+
+        <StatusBar
+          remaining={remaining}
+          canClear={hasCompleted(todos)}
+          onClearCompleted={handleClearCompleted}
         />
 
         <p className="app__hint">
