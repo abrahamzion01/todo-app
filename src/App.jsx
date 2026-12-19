@@ -16,15 +16,23 @@ const FILTER_LABELS = [
 
 function TodoForm({ onAdd }) {
   const [draft, setDraft] = useState('')
+  const [error, setError] = useState('')
 
   function handleSubmit(event) {
     event.preventDefault()
+    if (!draft.trim()) {
+      setError('Please enter a task before adding.')
+      return
+    }
     const next = onAdd(draft)
-    if (next) setDraft('')
+    if (next) {
+      setDraft('')
+      setError('')
+    }
   }
 
   return (
-    <form className="todo-form" onSubmit={handleSubmit}>
+    <form className="todo-form" onSubmit={handleSubmit} noValidate>
       <label className="todo-form__label" htmlFor="new-todo">
         What needs doing?
       </label>
@@ -34,15 +42,24 @@ function TodoForm({ onAdd }) {
           className="todo-form__input"
           type="text"
           value={draft}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => {
+            setDraft(event.target.value)
+            if (error) setError('')
+          }}
           placeholder="e.g. Water the houseplants"
           autoComplete="off"
           autoFocus
+          aria-invalid={Boolean(error)}
         />
         <button className="todo-form__submit" type="submit">
           Add task
         </button>
       </div>
+      {error && (
+        <p className="todo-form__error" role="alert">
+          {error}
+        </p>
+      )}
     </form>
   )
 }
