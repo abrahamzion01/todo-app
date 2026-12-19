@@ -50,6 +50,9 @@ function TodoForm({ onAdd }) {
           autoComplete="off"
           autoFocus
           aria-invalid={Boolean(error)}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setDraft('')
+          }}
         />
         <button className="todo-form__submit" type="submit">
           Add task
@@ -136,11 +139,10 @@ function TodoItem({ todo, isEditing, onToggle, onDelete, onStartEdit, onSaveEdit
         <input
           type="checkbox"
           checked={todo.completed}
+          aria-label={todo.text}
           onChange={() => onToggle(todo.id)}
         />
-        <span className="todo-item__text" aria-label={todo.text}>
-          {todo.text}
-        </span>
+        <span className="todo-item__text">{todo.text}</span>
       </label>
       <div className="todo-item__actions">
         <button
@@ -288,6 +290,9 @@ function App() {
         <p className="app__hint">
           {visibleTodos.length} task{visibleTodos.length === 1 ? '' : 's'} in
           “{filterLabel}” of {todos.length} total.
+        </p>
+        <p className="visually-hidden" aria-live="polite">
+          {remaining} {remaining === 1 ? 'task' : 'tasks'} remaining.
         </p>
       </section>
     </main>
