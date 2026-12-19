@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   addTodoToList,
   clearCompleted,
   loadTodos,
   removeTodo,
   saveTodos,
-  toggleTodo,
+  toggleTodo as toggleHelper,
   updateTodoText,
 } from '../lib/todos'
 
@@ -13,6 +13,9 @@ import {
  * Centralises every piece of task state for the app:
  * the list itself, which task is being edited, and all the actions
  * that mutate them. Components receive plain functions and stay dumb.
+ *
+ * Every action is wrapped in `useCallback` so that memoized children
+ * do not re-render when a parent re-renders for an unrelated reason.
  */
 export default function useTodos() {
   const [todos, setTodos] = useState(loadTodos)
@@ -22,47 +25,44 @@ export default function useTodos() {
     saveTodos(todos)
   }, [todos])
 
-  function handleAdd(text) {
-    const nextTodos = addTodoToList(todos, text)
-    const shouldReset = nextTodos.length > todos.length
-    if (shouldReset) setTodos(nextTodos)
-    return shouldReset
-  }
+  const addTodo = useCallback((text) => {
+    setTodos((current) => addTodoToList(current, text))
+  }, [])
 
-  function handleToggle(id) {
-    setTodos((current) => toggleTodo(current, id))
-  }
+  const handleToggle = useCallback((id) => {
+    setTodos((current) => toggleHelper(current, id))
+  }, [])
 
-  function handleDelete(id) {
+  const deleteTodo = useCallback((id) => {
     setTodos((current) => removeTodo(current, id))
-  }
+  }, [])
 
-  function handleStartEdit(id) {
+  const startEdit = useCallback((id) => {
     setEditingId(id)
-  }
+  }, [])
 
-  function handleSaveEdit(id, text) {
+  const saveEdit = useCallback((id, text) => {
     setTodos((current) => updateTodoText(current, id, text))
     setEditingId(null)
-  }
+  }, [])
 
-  function handleCancelEdit() {
+  const cancelEdit = useCallback(() => {
     setEditingId(null)
-  }
+  }, [])
 
-  function handleClearCompleted() {
+  const handleClearCompleted = useCallback(() => {
     setTodos((current) => clearCompleted(current))
-  }
+  }, [])
 
   return {
     todos,
     editingId,
-    addTodo: handleAdd,
+    addTodo,
     toggleTodo: handleToggle,
-    deleteTodo: handleDelete,
-    startEdit: handleStartEdit,
-    saveEdit: handleSaveEdit,
-    cancelEdit: handleCancelEdit,
+    deleteTodo,
+    startEdit,
+    saveEdit,
+    cancelEdit,
     clearCompleted: handleClearCompleted,
   }
 }

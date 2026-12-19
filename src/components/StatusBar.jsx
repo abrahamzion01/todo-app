@@ -1,4 +1,6 @@
-export default function StatusBar({ remaining, canClear, onClearCompleted }) {
+import { memo } from 'react'
+
+function StatusBar({ remaining, canClear, onClearCompleted }) {
   return (
     <footer className="status-bar">
       <span className="status-bar__count">
@@ -15,3 +17,5 @@ export default function StatusBar({ remaining, canClear, onClearCompleted }) {
     </footer>
   )
 }
+
+export default memo(StatusBar)

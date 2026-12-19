@@ -1,6 +1,7 @@
+import { memo } from 'react'
 import { FILTERS } from '../lib/todos'
 
-export default function EmptyState({ filter }) {
+function EmptyState({ filter }) {
   const copy = {
     [FILTERS.ALL]: {
       icon: '🌱',
@@ -29,3 +30,5 @@ export default function EmptyState({ filter }) {
     </div>
   )
 }
+
+export default memo(EmptyState)

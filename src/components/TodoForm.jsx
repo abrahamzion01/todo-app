@@ -10,11 +10,9 @@ export default function TodoForm({ onAdd }) {
       setError('Please enter a task before adding.')
       return
     }
-    const next = onAdd(draft)
-    if (next) {
-      setDraft('')
-      setError('')
-    }
+    onAdd(draft)
+    setDraft('')
+    setError('')
   }
 
   return (

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { FILTER_LABELS, FILTERS, getActiveCount, getVisibleTodos, hasCompleted } from './lib/todos'
 import useTodos from './hooks/useTodos'
 import EmptyState from './components/EmptyState'
@@ -22,9 +22,12 @@ function App() {
     clearCompleted,
   } = useTodos()
 
-  const remaining = getActiveCount(todos)
-  const visibleTodos = getVisibleTodos(todos, filter)
-  const filterLabel = FILTER_LABELS.find(({ value }) => value === filter).label
+  const remaining = useMemo(() => getActiveCount(todos), [todos])
+  const visibleTodos = useMemo(() => getVisibleTodos(todos, filter), [todos, filter])
+  const filterLabel = useMemo(
+    () => FILTER_LABELS.find(({ value }) => value === filter).label,
+    [filter],
+  )
 
   return (
     <main className="app">

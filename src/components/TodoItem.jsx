@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 
 function TodoEditor({ initial, onSave, onCancel }) {
   const [draft, setDraft] = useState(initial)
@@ -31,7 +31,7 @@ function TodoEditor({ initial, onSave, onCancel }) {
   )
 }
 
-export default function TodoItem({
+export default memo(function TodoItem({
   todo,
   isEditing,
   onToggle,
@@ -87,4 +87,5 @@ export default function TodoItem({
       </div>
     </li>
   )
-}
+})
+
