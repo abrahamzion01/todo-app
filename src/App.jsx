@@ -2,11 +2,18 @@ import { useState } from 'react'
 import {
   addTodoToList,
   FILTERS,
+  getVisibleTodos,
   removeTodo,
   SAMPLE_TODOS,
   toggleTodo,
   updateTodoText,
 } from './lib/todos'
+
+const FILTER_LABELS = [
+  { value: FILTERS.ALL, label: 'All' },
+  { value: FILTERS.ACTIVE, label: 'Active' },
+  { value: FILTERS.COMPLETED, label: 'Completed' },
+]
 
 function TodoForm({ onAdd }) {
   const [draft, setDraft] = useState('')
@@ -38,6 +45,24 @@ function TodoForm({ onAdd }) {
         </button>
       </div>
     </form>
+  )
+}
+
+function FilterBar({ active, onChange }) {
+  return (
+    <div className="filter-bar" role="group" aria-label="Filter tasks">
+      {FILTER_LABELS.map(({ value, label }) => (
+        <button
+          key={value}
+          className="filter-bar__button"
+          type="button"
+          aria-pressed={active === value}
+          onClick={() => onChange(value)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -141,6 +166,7 @@ function TodoList({ todos, editingId, onToggle, onDelete, onStartEdit, onSaveEdi
 function App() {
   const [todos, setTodos] = useState(SAMPLE_TODOS)
   const [editingId, setEditingId] = useState(null)
+  const [filter, setFilter] = useState(FILTERS.ALL)
 
   function handleAdd(text) {
     const nextTodos = addTodoToList(todos, text)
@@ -171,6 +197,8 @@ function App() {
   }
 
   const remaining = todos.filter((todo) => !todo.completed).length
+  const visibleTodos = getVisibleTodos(todos, filter)
+  const filterLabel = FILTER_LABELS.find(({ value }) => value === filter).label
 
   return (
     <main className="app">
@@ -187,8 +215,10 @@ function App() {
           <span className="app__count">{remaining} left</span>
         </div>
 
+        <FilterBar active={filter} onChange={setFilter} />
+
         <TodoList
-          todos={todos}
+          todos={visibleTodos}
           editingId={editingId}
           onToggle={handleToggle}
           onDelete={handleDelete}
@@ -198,8 +228,8 @@ function App() {
         />
 
         <p className="app__hint">
-          Showing {todos.length} task{todos.length === 1 ? '' : 's'} from the
-          “{FILTERS.ALL}” filter.
+          {visibleTodos.length} task{visibleTodos.length === 1 ? '' : 's'} in
+          “{filterLabel}” of {todos.length} total.
         </p>
       </section>
     </main>
