@@ -34,6 +34,24 @@ function TodoForm({ onAdd }) {
   )
 }
 
+function TodoItem({ todo }) {
+  return (
+    <li className="todo-item">
+      <span className="todo-item__text">{todo.text}</span>
+    </li>
+  )
+}
+
+function TodoList({ todos }) {
+  return (
+    <ul className="todo-list">
+      {todos.map((todo) => (
+        <TodoItem key={todo.id} todo={todo} />
+      ))}
+    </ul>
+  )
+}
+
 function App() {
   const [todos, setTodos] = useState(SAMPLE_TODOS)
 
@@ -54,14 +72,13 @@ function App() {
       <section className="app__body">
         <TodoForm onAdd={handleAdd} />
 
-        <h2 className="app__list-heading">Your tasks</h2>
-        <ul className="todo-list">
-          {todos.map((todo) => (
-            <li key={todo.id} className="todo-item">
-              <span className="todo-item__text">{todo.text}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="app__list-heading">
+          <h2>Your tasks</h2>
+          <span className="app__count">{todos.length}</span>
+        </div>
+
+        <TodoList todos={todos} />
+
         <p className="app__hint">
           Showing {todos.length} task{todos.length === 1 ? '' : 's'} from the
           “{FILTERS.ALL}” filter.
