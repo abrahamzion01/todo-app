@@ -28,6 +28,19 @@ npm run lint    # run oxlint
 
 Requires Node.js 20+.
 
+## Live demo
+
+The app is deployed to Vercel and open to anyone:
+
+- **https://todo-app-zion-8e4a.vercel.app**
+- Source: https://github.com/abrahamzion01/todo-app
+
+Every push to `main` is automatically built and deployed via Vercel's Git
+integration (repository <abrahamzion01/todo-app> → project `todo-app` under the
+`zion` team). Deployment settings live in [`vercel.json`](./vercel.json)
+(framework: `vite`, clean URLs, cache headers for hashed assets, and base
+security headers).
+
 ## How the app is organised
 
 ```
